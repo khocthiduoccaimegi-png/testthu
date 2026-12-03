@@ -19,67 +19,98 @@ html, body{
   background:#101d2b;
   color:#fff;
   font-family:Arial,sans-serif;
-  text-align:center;
   overflow:hidden;
   touch-action:none;
 }
-.wrapper{
+.page{
   display:flex;
   flex-direction:column;
-  justify-content:center;
+  justify-content:space-between;
   align-items:center;
   width:100%;
   height:100%;
-  padding:6px;
+  padding:8px;
 }
-h1{margin:4px 0 2px;color:#ffd64a;letter-spacing:2px;text-shadow:0 3px #8a4a16;font-size:clamp(20px,4vw,32px)}
-.subtitle{margin:0 0 8px;color:#cde7ff;font-size:clamp(12px,2.5vw,14px)}
-.game-wrap{
-  position:relative;
+.top-bar{
   width:min(96vw,1100px);
-  max-height:76vh;
   display:flex;
-  justify-content:center;
   align-items:center;
+  justify-content:space-between;
+  gap:8px;
+}
+.title-box{
+  text-align:left;
+}
+h1{margin:0;color:#ffd64a;letter-spacing:1.5px;text-shadow:0 2px #8a4a16;font-size:clamp(18px,3.6vw,30px)}
+.subtitle{margin:2px 0 0;color:#cde7ff;font-size:clamp(11px,2.2vw,13px)}
+.btn-restart{
+  padding:8px 14px;
+  border-radius:8px;
+  background:#23384d;
+  border:1.5px solid #6b89a6;
+  color:#ffd64a;
+  font-weight:bold;
+  font-size:13px;
+  cursor:pointer;
+}
+.btn-restart:active{
+  background:#ffd64a;
+  color:#101d2b;
+}
+.game-wrap{
+  width:min(98vw,1100px);
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  margin:6px 0;
 }
 canvas{
   display:block;
   width:100%;
-  height:auto;
-  max-height:76vh;
+  height:100%;
+  max-width:100%;
+  max-height:100%;
+  object-fit:contain;
   border:3px solid #d8e6ee;
   border-radius:12px;
   background:#8bdcff;
-  box-shadow:0 12px 35px rgba(0,0,0,0.5);
+  box-shadow:0 10px 28px rgba(0,0,0,0.5);
 }
-.controls{margin:8px auto 4px;color:#d9e8f4;font-size:13px;line-height:1.5}
+.controls{
+  margin:2px auto 6px;
+  color:#d9e8f4;
+  font-size:13px;
+  text-align:center;
+}
 kbd{background:#263c50;border:1px solid #67839b;border-radius:5px;padding:2px 6px;color:#fff}
 
-.touch-ui{
-  position:fixed;
-  bottom:14px;
-  left:0;
-  right:0;
-  padding:0 16px;
+/* Khu vực nút bấm riêng phía dưới cho điện thoại */
+.mobile-pad{
   display:none;
+  width:100%;
+  max-width:640px;
+  padding:6px 10px 10px;
   justify-content:space-between;
-  align-items:flex-end;
-  pointer-events:none;
-  z-index:30;
+  align-items:center;
+  gap:12px;
+  flex-shrink:0;
 }
-.touch-group{
+.pad-group{
   display:flex;
-  gap:14px;
-  pointer-events:auto;
+  align-items:center;
+  gap:12px;
 }
-.t-btn{
-  width:66px;
-  height:66px;
-  border:2px solid rgba(255,255,255,0.55);
-  border-radius:50%;
-  background:rgba(16,27,45,0.78);
+.m-btn{
+  min-width:68px;
+  height:68px;
+  padding:0 14px;
+  border-radius:16px;
+  border:2px solid rgba(255,255,255,0.45);
+  background:#1d3146;
   color:#fff;
-  font-size:24px;
+  font-size:20px;
   font-weight:bold;
   display:flex;
   align-items:center;
@@ -87,67 +118,91 @@ kbd{background:#263c50;border:1px solid #67839b;border-radius:5px;padding:2px 6p
   touch-action:none;
   outline:none;
 }
-.t-btn.active{
+.m-btn.active{
   background:#ffd64a;
   color:#101d2b;
-  transform:scale(0.94);
   border-color:#fff;
+  transform:scale(0.95);
 }
-.t-btn-atk{
-  background:rgba(217,74,54,0.85);
-  border-color:#ffb3a7;
+.m-btn-atk{
+  background:#8f2d22;
+  border-color:#ff9d91;
+  font-size:16px;
 }
-.t-btn-jump{
-  background:rgba(43,150,85,0.85);
-  border-color:#a3ffc0;
-}
-.btn-restart{
-  position:fixed;
-  top:10px;
-  right:12px;
-  padding:8px 12px;
-  border-radius:8px;
-  background:rgba(16,27,45,0.85);
-  border:1px solid rgba(255,255,255,0.45);
-  color:#ffd64a;
-  font-weight:bold;
-  font-size:13px;
-  display:none;
-  z-index:35;
+.m-btn-jump{
+  background:#1f6e3d;
+  border-color:#98ffb8;
+  font-size:16px;
 }
 
-@media (pointer:coarse), (max-width:900px){
-  .touch-ui{display:flex;}
-  .btn-restart{display:block;}
-  .controls, h1, .subtitle{display:none;}
-  .game-wrap{max-height:94vh;width:98vw;}
-  canvas{max-height:94vh;}
+/* Màn hình dọc trên điện thoại */
+@media (pointer:coarse) and (orientation:portrait), (max-width:640px) and (orientation:portrait){
+  .mobile-pad{display:flex;}
+  .controls{display:none;}
+  .game-wrap{
+    width:98vw;
+    max-height:48vh;
+  }
+  .m-btn{
+    min-width:64px;
+    height:64px;
+  }
+}
+
+/* Màn hình ngang trên điện thoại */
+@media (pointer:coarse) and (orientation:landscape){
+  .mobile-pad{
+    position:fixed;
+    bottom:8px;
+    left:0;
+    right:0;
+    max-width:none;
+    padding:0 16px;
+    pointer-events:none;
+    z-index:20;
+  }
+  .pad-group{pointer-events:auto;}
+  .m-btn{
+    min-width:60px;
+    height:60px;
+    border-radius:50%;
+    background:rgba(16,27,45,0.78);
+  }
+  .m-btn-atk{background:rgba(185,55,40,0.85);}
+  .m-btn-jump{background:rgba(36,135,72,0.85);}
+  .controls, .subtitle{display:none;}
+  .game-wrap{max-height:86vh;margin:2px 0;}
 }
 </style>
 </head>
 <body>
-<div class="wrapper">
-  <h1>TROLL ARENA</h1>
-  <p class="subtitle">DEMO 7 · RỪNG SÂU & HANG ĐỘNG</p>
+<div class="page">
+  <div class="top-bar">
+    <div class="title-box">
+      <h1>TROLL ARENA</h1>
+      <p class="subtitle">DEMO 7 · RỪNG SÂU & HANG ĐỘNG</p>
+    </div>
+    <button type="button" class="btn-restart" id="btnRestart">↻ Chơi lại</button>
+  </div>
+
   <div class="game-wrap">
     <canvas id="game" width="1000" height="562"></canvas>
   </div>
+
   <div class="controls">
     <kbd>←</kbd> <kbd>→</kbd> hoặc <kbd>A</kbd> <kbd>D</kbd>: di chuyển ·
     <kbd>SPACE</kbd>/<kbd>W</kbd>: nhảy · <kbd>J</kbd>: chém · <kbd>R</kbd>: chơi lại
   </div>
-</div>
 
-<button type="button" class="btn-restart" id="btnRestart">↻ Chơi lại</button>
-
-<div class="touch-ui" id="touchUI">
-  <div class="touch-group">
-    <button type="button" class="t-btn" id="btnLeft">◀</button>
-    <button type="button" class="t-btn" id="btnRight">▶</button>
-  </div>
-  <div class="touch-group">
-    <button type="button" class="t-btn t-btn-atk" id="btnAttack">⚔</button>
-    <button type="button" class="t-btn t-btn-jump" id="btnJump">▲</button>
+  <div class="mobile-pad" id="mobilePad">
+    <div class="pad-group">
+      <button type="button" class="m-btn" id="btnLeft">◀</button>
+      <button type="button" class="m-btn" id="btnRight">▶</button>
+    </div>
+    <div class="pad-group">
+      <button type="button" class="m-btn m-btn-atk" id="btnAttack">CHÉM</button>
+      <button type="button" class="m-btn m-btn-jump" id="btnJump">NHẢY</button>
+    </div>
   </div>
 </div>
 
@@ -226,7 +281,7 @@ document.addEventListener("keydown",e=>{
 });
 document.addEventListener("keyup",e=>keys[e.code]=false);
 
-function bindControl(id, keyCode, onPress){
+function bindPad(id, keyCode, onPress){
  const el=document.getElementById(id);
  const down=(e)=>{
   e.preventDefault();
@@ -245,10 +300,10 @@ function bindControl(id, keyCode, onPress){
  el.addEventListener("pointercancel",up);
 }
 
-bindControl("btnLeft","ArrowLeft");
-bindControl("btnRight","ArrowRight");
-bindControl("btnJump","Space");
-bindControl("btnAttack",null,triggerAttack);
+bindPad("btnLeft","ArrowLeft");
+bindPad("btnRight","ArrowRight");
+bindPad("btnJump","Space");
+bindPad("btnAttack",null,triggerAttack);
 
 document.getElementById("btnRestart").addEventListener("click",()=>location.reload());
 canvas.addEventListener("pointerdown",()=>{if(gameOver)location.reload();});
